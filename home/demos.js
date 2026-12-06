@@ -325,6 +325,15 @@ export const WINGS = [
         source: 'https://github.com/joehillthunder/joehillthunder.github.io/tree/main/displayxr-demos/apps/phone-3d',
         chatter: ['My beach photo just got depth', 'The moon went in front!', 'Steer left, coin!', 'Flip it to 2D and back'],
       },
+      {
+        id: 'xreal-live',
+        name: 'XREAL Live View',
+        tagline: "See where an XREAL wearer is looking, in 3D.",
+        desc: "XREAL One glasses' own head tracking drives a live 3D view on the Leia display: the wearer's view of a world with the screen the glasses pin ahead, or a mirrored model of the glasses. Run the bridge with the glasses plugged in; without them it plays a simulated head.",
+        url: 'displayxr-xreal-live/',
+        source: 'https://github.com/joehillthunder/displayxr-xreal-live',
+        chatter: ['Look left, the screen slides right', 'IMU at a thousand hertz', 'Press R to recenter', 'Glasses on, panel follows'],
+      },
     ],
   },
 ];

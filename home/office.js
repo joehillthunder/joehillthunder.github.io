@@ -664,6 +664,40 @@ const BUILD = {
       plates.forEach((p, i) => { p.position.y = 0.3 + i * spread; });
     });
   },
+  'xreal-live'(g) {
+    // A wearer in dark XREAL glasses turns their head; the Leia panel beside them shows their view,
+    // a pinned screen that slides the other way, with a tracking beam from the glasses to the panel.
+    box(g, 0.5, 0.85, 0.4, '#2a3340', 0.7, 0, -0.5);
+    box(g, 2.0, 1.25, 0.12, '#14171f', 0.7, 0.85, -0.5);
+    box(g, 1.84, 1.09, 0.02, glow('#6b7488', 0.35), 0.7, 0.93, -0.43, { shadow: false });
+    const shot = box(g, 0.9, 0.5, 0.03, glow('#5b4fd8', 0.9), 0.7, 1.2, -0.38, { shadow: false });
+    const gem = sphere(g, 0.09, glow('#5fbf74', 0.8), 0.7, 1.15, -0.3, 10);
+    const wearer = new THREE.Group();
+    wearer.position.set(-1.1, 0, 0.9);
+    g.add(wearer);
+    box(wearer, 0.42, 0.78, 0.3, '#4fd8e0', 0, 0, 0);
+    const head = new THREE.Group();
+    head.position.y = 1.0;
+    wearer.add(head);
+    sphere(head, 0.21, '#f1c9a5', 0, 0, 0, 12);
+    box(head, 0.4, 0.09, 0.06, '#15171c', 0, 0.0, 0.19, { shadow: false });         // the glasses
+    box(head, 0.03, 0.04, 0.3, '#15171c', 0.19, 0.02, 0.05, { shadow: false });     // temples
+    box(head, 0.03, 0.04, 0.3, '#15171c', -0.19, 0.02, 0.05, { shadow: false });
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 1, 6), new THREE.MeshBasicMaterial({ color: '#4fd8e0', transparent: true, opacity: 0.5, depthWrite: false }));
+    g.add(beam);
+    const from = new THREE.Vector3(-1.1, 1.05, 0.9), to = new THREE.Vector3(0.7, 1.4, -0.42);
+    beam.position.copy(from).add(to).multiplyScalar(0.5);
+    beam.scale.y = from.distanceTo(to);
+    beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize());
+    animators.push((t) => {
+      const yaw = Math.sin(t * 0.8) * 0.6, pitch = Math.sin(t * 0.55) * 0.15;
+      head.rotation.set(-pitch, yaw - 0.6, 0);                 // -0.6: facing the panel at rest
+      shot.position.x = 0.7 - yaw * 0.6;                       // the view pans opposite the head
+      shot.position.y = 0.95 + pitch * 0.8;
+      gem.position.x = 0.7 - yaw * 0.6 - 0.75;
+      beam.material.opacity = 0.3 + Math.abs(Math.sin(t * 3)) * 0.3;
+    });
+  },
   'phone-3d'(g) {
     // A giant phone on a stand. Its screen flips between 2D and 3D: in 3D a globe, app tiles and
     // a photo layer float off the glass; in 2D they press flat onto it.
