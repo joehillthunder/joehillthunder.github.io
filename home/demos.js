@@ -242,6 +242,15 @@ export const WINGS = [
         source: 'https://github.com/joehillthunder/displayxr-music-visualizer',
         chatter: ['Switching to synthwave', 'Bass hit, the orb jumped', 'Nebula style on the Spotify feed', 'Lofi mode for focus'],
       },
+      {
+        id: 'connected-life',
+        name: 'Connected Life 3D',
+        tagline: 'An e& innovation concept tour: robots, cars, homes and phones.',
+        desc: 'An unofficial e& innovation concept tour in 3D: one 5G, AI and cloud network running a robot factory, connected cars, a smart home and a phone whose AR globe leaps out of the screen. Plays itself as a booth tour.',
+        url: 'displayxr-connected-life/',
+        source: 'https://github.com/joehillthunder/displayxr-connected-life',
+        chatter: ['The car braked for the hidden pedestrian', 'Globe just popped out of the phone', 'Arm is driven from Abu Dhabi', 'Tour loops for the booth'],
+      },
     ],
   },
   {
