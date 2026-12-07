@@ -1168,6 +1168,49 @@ const BUILD = {
       screen.material.emissiveIntensity = 0.7 + Math.abs(Math.sin(t * 6)) * 0.6;
     });
   },
+  'connected-life'(g) {
+    // A table-top model of the demo: a 5G mast in the middle with a blinking tip, and four
+    // little districts around it (robot arm, a car lapping a loop road, a house, a phone).
+    // Packets run from the mast to each district in turn.
+    box(g, 3.6, 0.7, 1.9, '#20263a', 0, 0, 0);
+    box(g, 3.5, 0.02, 1.8, glow('#13203f', 0.6), 0, 0.7, 0, { shadow: false });
+    const top = 0.72;
+    box(g, 0.08, 1.4, 0.08, '#dfe6f5', 0, top, 0);
+    box(g, 0.24, 0.05, 0.24, '#9aa3b8', 0, top + 0.9, 0);
+    const tip = sphere(g, 0.07, glow('#ff4d6d', 2), 0, top + 1.45, 0, 10);
+    const D = [['#ff7a2f', -1.15, -0.45], ['#ffc24b', 1.15, -0.45], ['#7cff6b', -1.15, 0.45], ['#ff5c8a', 1.15, 0.45]];
+    D.forEach(([c, x, z]) => box(g, 0.95, 0.04, 0.7, glow(c, 0.35), x, top, z, { shadow: false }));
+    // robotics: an orange arm that swings
+    const arm = new THREE.Group(); arm.position.set(-1.15, top + 0.04, -0.45); g.add(arm);
+    box(arm, 0.14, 0.08, 0.14, '#c8d0de', 0, 0, 0);
+    const upper = new THREE.Group(); upper.position.y = 0.08; arm.add(upper);
+    box(upper, 0.06, 0.35, 0.06, '#ff7a2f', 0, 0, 0);
+    box(g, 0.6, 0.06, 0.12, '#1c2236', -1.15, top + 0.04, -0.25);
+    // cars: one car on a tiny loop
+    const car = box(g, 0.16, 0.07, 0.09, '#2b6cff', 1.15, top + 0.04, -0.45);
+    // home: a house with a light that comes on and off
+    box(g, 0.45, 0.25, 0.35, '#eef0f6', -1.15, top + 0.04, 0.45);
+    const win = box(g, 0.14, 0.09, 0.01, glow('#ffc27a', 0.2), -1.15, top + 0.14, 0.63, { shadow: false });
+    // mobile: a standing phone whose screen pulses
+    box(g, 0.24, 0.46, 0.04, '#1b1f2b', 1.15, top + 0.04, 0.45);
+    const scr = box(g, 0.2, 0.4, 0.01, glow('#36f1ff', 0.6), 1.15, top + 0.07, 0.475, { shadow: false });
+    const pk = D.map(([c]) => sphere(g, 0.035, glow(c, 2), 0, 0, 0, 8));
+    animators.push((t) => {
+      tip.material.emissiveIntensity = 1.2 + Math.sin(t * 5) * 1;
+      upper.rotation.z = Math.sin(t * 1.6) * 0.7;
+      arm.rotation.y = Math.sin(t * 0.8) * 0.8;
+      const a = t * 1.4;
+      car.position.set(1.15 + Math.cos(a) * 0.3, top + 0.04, -0.45 + Math.sin(a) * 0.2);
+      car.rotation.y = -a - Math.PI / 2;
+      win.material.emissiveIntensity = Math.sin(t * 0.7) > 0 ? 1.6 : 0.15;
+      scr.material.emissiveIntensity = 0.5 + Math.abs(Math.sin(t * 2)) * 0.8;
+      pk.forEach((p, i) => {
+        const u = (t * 0.6 + i * 0.25) % 1;
+        const [, x, z] = D[i];
+        p.position.set(x * u, top + 1.45 * (1 - u) + Math.sin(u * Math.PI) * 0.35 + 0.15 * u, z * u);
+      });
+    });
+  },
   music(g) {
     [-1.7, 1.7].forEach((x) => {
       box(g, 0.75, 1.6, 0.6, '#1d1d24', x, 0, 0);
