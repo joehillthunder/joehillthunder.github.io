@@ -205,6 +205,15 @@ export const WINGS = [
         source: 'https://github.com/joehillthunder/displayxr-spaitial',
         chatter: ['One sentence, one world, nine minutes', 'Two minutes of phone video, one room', 'Export it as .spz for the web', 'Cut the ceiling off, look inside'],
       },
+      {
+        id: 'datarobot',
+        name: 'Model Insights 3D',
+        tagline: 'See what a machine-learning model learned, in depth.',
+        desc: 'A DataRobot × DisplayXR concept: a model trains in your browser on California housing data, then Feature Impact, Partial Dependence and Predicted vs Actual appear in 3D, with rank, value and error shown as depth. Not a DataRobot product.',
+        url: 'displayxr-datarobot/',
+        source: 'https://github.com/joehillthunder/displayxr-datarobot',
+        chatter: ['Latitude is nearest the glass', 'R² 0.82 on the holdout', 'Over-predictions pop out at you', 'Why did it price that block?'],
+      },
     ],
   },
   {
