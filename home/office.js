@@ -1115,6 +1115,51 @@ const BUILD = {
       armies.forEach((a) => a.m.position.set(a.side * (1.2 - clash * 0.85), base + Math.abs(Math.sin(t * 8 + a.z * 9)) * 0.04, 0.55 + a.z));
     });
   },
+  'sunset-shores'(g) {
+    // a tiny island at sunset: a sea plinth with a beach, a palm, a rainbow Ferris wheel turning on
+    // the pier, a pink car lapping the shore road and a jet ski hopping a ramp
+    box(g, 3.2, 0.3, 1.8, '#1d5f8a', -0.2, 0, 0);
+    box(g, 3.2, 0.03, 1.8, glow('#2f8fd0', 0.35), -0.2, 0.3, 0, { shadow: false });
+    box(g, 3.2, 0.12, 0.7, '#e8d29a', -0.2, 0.3, -0.55);
+    box(g, 3.2, 0.03, 0.22, '#3a3a44', -0.2, 0.42, -0.62, { shadow: false });
+    // palm
+    box(g, 0.06, 0.75, 0.06, '#8a6a42', -1.5, 0.42, -0.75);
+    for (let k = 0; k < 5; k++) {
+      const leaf = box(g, 0.42, 0.03, 0.1, '#3aa65a', -1.5, 1.15, -0.75, { shadow: false });
+      leaf.rotation.y = (k / 5) * Math.PI * 2; leaf.rotation.z = -0.35;
+    }
+    // pier + wheel
+    box(g, 1.0, 0.06, 0.22, '#a27f58', 0.75, 0.42, 0.25);
+    box(g, 0.05, 0.8, 0.05, '#dddddd', 1.05, 0.48, 0.17);
+    box(g, 0.05, 0.8, 0.05, '#dddddd', 1.05, 0.48, 0.33);
+    const wheel = new THREE.Group();
+    wheel.position.set(1.05, 1.28, 0.25);
+    g.add(wheel);
+    wheel.add(new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.025, 6, 32), glow('#ff3ea5', 1.2)));
+    const cols = ['#ff3ea5', '#36f1ff', '#ffd23f', '#7cff6b', '#b46bff', '#ff7a2f'];
+    for (let k = 0; k < 12; k++) {
+      const a = (k / 12) * Math.PI * 2;
+      const gd = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.09), glow(cols[k % cols.length], 0.9));
+      gd.position.set(Math.cos(a) * 0.5, Math.sin(a) * 0.5, 0);
+      wheel.add(gd);
+    }
+    wheel.rotation.y = Math.PI / 2;
+    // the car and the jet ski
+    const car = box(g, 0.26, 0.1, 0.13, glow('#ff3e7a', 0.5), 0, 0.45, -0.62);
+    const ramp = box(g, 0.3, 0.08, 0.2, '#ff7a2f', -0.5, 0.3, 0.45);
+    ramp.rotation.z = 0.35;
+    const ski = box(g, 0.2, 0.07, 0.09, glow('#ffd23f', 0.5), -0.9, 0.33, 0.45);
+    const sun = sphere(g, 0.28, glow('#ffb000', 1.4), -0.9, 1.75, -0.85, 16);
+    animators.push((t) => {
+      wheel.children.forEach((c, i) => { if (i) { const a = (i / 12) * Math.PI * 2 + t * 0.35; c.position.set(Math.cos(a) * 0.5, Math.sin(a) * 0.5, 0); } });
+      car.position.x = -1.7 + ((t * 0.6) % 3);
+      const u = (t * 0.45) % 1;
+      ski.position.x = -1.25 + u * 1.5;
+      ski.position.y = 0.33 + (u > 0.5 ? Math.max(0, Math.sin((u - 0.5) * 2 * Math.PI)) * 0.45 : 0);
+      ski.rotation.z = u > 0.5 && u < 0.75 ? 0.3 : 0;
+      sun.position.y = 1.75 + Math.sin(t * 0.2) * 0.08;
+    });
+  },
   'street-brawl'(g) {
     // Two voxel fighters trade blows on a little stage and sparks pop at each hit; an arcade cabinet on the right.
     box(g, 2.8, 0.25, 1.6, '#3a2a4a', -0.7, 0, 0);

@@ -69,6 +69,15 @@ export const WINGS = [
         chatter: ['Rising Flame, KO!', 'Down plus special for the uppercut', 'Stage 9: Oni Kaze is brutal', 'That POW came right out of the glass'],
       },
       {
+        id: 'sunset-shores',
+        name: 'Sunset Shores 3D',
+        tagline: 'An open-world island city with two heroes to switch between.',
+        desc: 'An original open-world island city. Drive anything, fly helicopters, jet-ski off ramps, swim, and switch between two heroes. Witnesses call in your crimes, marsh gators chomp, and every stunt lands on the Shoreline feed. Gadgets, not guns. A 3D trailer loops on the title screen until someone presses a key, so it works as a booth loop.',
+        url: 'displayxr-sunset-shores/',
+        source: 'https://github.com/joehillthunder/displayxr-sunset-shores',
+        chatter: ['That jet ski came right out of the glass', 'X to switch to Rio', 'A witness is calling it in!', 'Gator 1, fan-boat 0'],
+      },
+      {
         id: 'snooker-sim',
         name: 'Snooker Sim',
         tagline: 'A real-physics snooker table.',
