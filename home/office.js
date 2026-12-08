@@ -771,6 +771,35 @@ const BUILD = {
       beam.position.y = 0.9 + Math.abs(Math.cos(t * 1.3)) * 0.35;
     });
   },
+  'datarobot'(g) {
+    // model insights in 3D: ranked feature-impact bars stepping back across the front of a plinth,
+    // and behind them a partial-dependence terrain of columns that breathes as if retraining
+    box(g, 1.2, 0.75, 1.3, '#3a3f4a', 0, 0, 0);
+    const ramp = ['#ff8a3d', '#f2d33c', '#7ad151', '#20b5a8', '#2a7fc0'];
+    const bars = [0.95, 0.88, 0.76, 0.4, 0.26].map((len, i) => {
+      const b = box(g, len, 0.06, 0.07, glow(ramp[i], 0.7), -0.52 + len / 2, 0.75, 0.52 - i * 0.1, { shadow: false });
+      b.userData.len = len;
+      return b;
+    });
+    const cols = [];
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) {
+      const c = box(g, 0.14, 0.2, 0.12, glow(ramp[4 - Math.min(4, Math.floor((i + j) / 2))], 0.45), -0.43 + i * 0.172, 0.75, -0.12 - j * 0.15, { shadow: false });
+      c.userData.ij = [i, j];
+      cols.push(c);
+    }
+    animators.push((t) => {
+      for (const [i, b] of bars.entries()) {
+        b.scale.x = b.userData.len * (0.88 + 0.12 * Math.sin(t * 0.9 + i * 0.7));
+        b.position.x = -0.52 + b.scale.x / 2;
+      }
+      for (const c of cols) {
+        const [i, j] = c.userData.ij;
+        const h = 0.08 + 0.06 * (i + j) + 0.05 * Math.sin(t * 1.1 + i * 0.6 + j * 0.9);
+        c.scale.y = h;
+        c.position.y = 0.75 + h / 2;
+      }
+    });
+  },
   'physical-ai'(g) {
     // a kitchen counter with an SO-101 arm putting three oranges on a plate, a parallel-eval board
     // whose cells turn green, and a screen with a falling loss curve
