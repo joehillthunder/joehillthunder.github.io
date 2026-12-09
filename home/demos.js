@@ -197,6 +197,15 @@ export const WINGS = [
         chatter: ['Show me the solar system', 'Now a DNA helix, please', 'Claude picked a 3D bar chart', 'Realtime voice is live'],
       },
       {
+        id: 'ella-barista',
+        name: 'Ella · Robot Barista 3D',
+        tagline: 'A robot barista who brews five coffees in front of you.',
+        desc: 'Meet Ella, a robot barista avatar who looks right at you. She grinds, tamps, pulls, steams and pours a double espresso, Americano, cappuccino, latte or flat white, then shows each drink layer by layer on a spinning turntable. Her body and the bar are Tripo 3D models; her arms are live IK that keeps out of the machine.',
+        url: 'displayxr-ella-barista/',
+        source: 'https://github.com/joehillthunder/displayxr-ella-barista',
+        chatter: ['One flat white, coming right up', 'Nine bars of pressure', 'The latte layers float in the glass', 'Ella just looked right at me'],
+      },
+      {
         id: 'physical-ai',
         name: 'Physical AI Lab',
         tagline: 'Prompt a pretrained robot policy and watch it work in 3D.',

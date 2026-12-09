@@ -844,6 +844,74 @@ const BUILD = {
       curve.forEach((c, i) => { c.position.y = 1.35 + 0.55 * Math.exp(-i * 0.35) + Math.sin(t * 4 + i) * 0.01; });
     });
   },
+  'ella-barista'(g) {
+    // a coffee counter: copper espresso machine side-on, robot barista behind, cup on a turntable
+    box(g, 3.2, 0.9, 1.0, '#2a1d16', 0, 0, 0.4);
+    box(g, 3.3, 0.06, 1.1, '#e8dccb', 0, 0.9, 0.4);
+    box(g, 3.2, 0.05, 0.04, glow('#ff9a3d', 1.2), 0, 0.82, 0.92, { shadow: false });
+    // espresso machine (copper side panel, steel front) and grinder
+    box(g, 0.8, 0.7, 0.7, '#c9773f', -0.95, 0.96, 0.35);
+    box(g, 0.12, 0.6, 0.66, '#b9bec4', -0.5, 0.98, 0.35);
+    box(g, 0.2, 0.06, 0.08, '#6b3d22', -0.33, 1.3, 0.35);
+    box(g, 0.3, 0.55, 0.3, '#1c1c1e', -1.55, 0.96, 0.35);
+    box(g, 0.24, 0.3, 0.24, '#e9e9e9', -1.55, 1.51, 0.35);
+    // Ella: white body, brown apron, round helmet with a dark visor and glowing eyes
+    const ella = new THREE.Group();
+    g.add(ella);
+    ella.position.set(0.1, 0, -0.35);
+    box(ella, 0.5, 0.95, 0.35, '#f2f0ec', 0, 0.75, 0);
+    box(ella, 0.44, 0.7, 0.05, '#8a4a26', 0, 0.85, 0.19);
+    sphere(ella, 0.32, '#f2f0ec', 0, 2.0, 0, 20);
+    const visor = box(ella, 0.42, 0.26, 0.1, '#0c0c12', 0, 1.88, 0.26, { shadow: false });
+    const eyeL = box(ella, 0.08, 0.035, 0.02, glow('#ffc44d', 1.6), -0.09, 2.01, 0.32, { shadow: false });
+    const eyeR = box(ella, 0.08, 0.035, 0.02, glow('#ffc44d', 1.6), 0.09, 2.01, 0.32, { shadow: false });
+    box(ella, 0.08, 0.16, 0.16, '#d8c19a', -0.34, 1.9, 0, { shadow: false });
+    box(ella, 0.08, 0.16, 0.16, '#d8c19a', 0.34, 1.9, 0, { shadow: false });
+    const arm = new THREE.Group();
+    ella.add(arm);
+    arm.position.set(-0.3, 1.55, 0.05);
+    box(arm, 0.14, 0.5, 0.14, '#f2f0ec', 0, -0.5, 0);
+    box(arm, 0.16, 0.14, 0.16, '#d9d9d9', 0, -0.62, 0);
+    const armR = box(ella, 0.14, 0.55, 0.14, '#f2f0ec', 0.33, 1.0, 0.1);
+    // the cup on a glowing turntable, with steam
+    const tt = new THREE.Group();
+    g.add(tt);
+    tt.position.set(0.55, 0.96, 0.55);
+    box(tt, 0.42, 0.04, 0.42, glow('#ff9a3d', 0.9), 0, 0, 0, { shadow: false });
+    box(tt, 0.2, 0.26, 0.2, '#f7f2ea', 0, 0.04, 0);
+    box(tt, 0.16, 0.08, 0.16, '#8a5a36', 0, 0.12, 0);
+    box(tt, 0.16, 0.06, 0.16, '#f3e6d0', 0, 0.2, 0);
+    const steam = [0, 1, 2].map((i) => sphere(g, 0.07, new THREE.MeshLambertMaterial({ color: '#ffffff', transparent: true, opacity: 0.5 }), 0.55, 1.4, 0.55, 8));
+    // a little hexacopter drone hovering over the bar
+    const drone = new THREE.Group();
+    g.add(drone);
+    box(drone, 0.4, 0.1, 0.4, '#c8ccd2', 0, 0, 0);
+    const rotors = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      box(drone, 0.3, 0.03, 0.04, '#8a8f96', Math.cos(a) * 0.2, 0.04, Math.sin(a) * 0.2).rotation.y = -a;
+      rotors.push(box(drone, 0.22, 0.015, 0.03, '#2b2b2b', Math.cos(a) * 0.38, 0.09, Math.sin(a) * 0.38, { shadow: false }));
+    }
+    animators.push((t) => {
+      // Ella pulls a shot, glances around, blinks
+      arm.rotation.x = -0.9 - Math.sin(t * 1.6) * 0.35;
+      arm.rotation.z = -0.25;
+      armR.rotation.x = Math.sin(t * 1.6 + 1) * 0.15;
+      ella.rotation.y = Math.sin(t * 0.45) * 0.35;
+      const blink = Math.sin(t * 1.3) > 0.97 ? 0.15 : 1;
+      eyeL.scale.y = eyeR.scale.y = 0.035 * blink;
+      tt.rotation.y = t * 0.8;
+      steam.forEach((s, i) => {
+        const k = (t * 0.5 + i / 3) % 1;
+        s.position.set(0.55 + Math.sin(t + i) * 0.05, 1.3 + k * 0.6, 0.55);
+        s.scale.setScalar(0.6 + k * 0.9);
+        s.material.opacity = 0.5 * (1 - k);
+      });
+      drone.position.set(Math.sin(t * 0.3) * 0.6, 2.8 + Math.sin(t * 1.3) * 0.08, 0.1);
+      drone.rotation.y = t * 0.2;
+      rotors.forEach((r, i) => { r.rotation.y = t * 30 + i; });
+    });
+  },
   dot(g) {
     box(g, 1.1, 0.7, 1.1, '#20303a', 0, 0, 0);
     const orb = sphere(g, 0.5, glow('#4fd8ff', 0.8), 0, 1.6, 0, 20);
