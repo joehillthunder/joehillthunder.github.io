@@ -844,6 +844,65 @@ const BUILD = {
       curve.forEach((c, i) => { c.position.y = 1.35 + 0.55 * Math.exp(-i * 0.35) + Math.sin(t * 4 + i) * 0.01; });
     });
   },
+  'robot-cafe'(g) {
+    // a round coffee island under a sensor ring: a white six-axis arm swings between stations,
+    // pickup cubbies glow, a LiDAR fan sweeps and each customer stands in a tracking ring
+    const island = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.9, 32), mat('#6b4a35'));
+    island.position.set(0, 0.45, 0); island.castShadow = island.receiveShadow = true; g.add(island);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(1.32, 1.32, 0.06, 32), mat('#ece6dc'));
+    top.position.set(0, 0.93, 0); top.receiveShadow = true; g.add(top);
+    // stations round the back
+    box(g, 0.5, 0.45, 0.35, '#b9bec4', 0, 0.96, -0.85);
+    box(g, 0.3, 0.4, 0.28, '#f4f4f4', 0.7, 0.96, -0.6);
+    box(g, 0.3, 0.5, 0.28, '#2b4152', -0.7, 0.96, -0.6);
+    // pickup cubbies facing the customers
+    [-0.55, 0, 0.55].forEach((x, i) => {
+      box(g, 0.28, 0.3, 0.3, '#2a2523', x, 0.96, 0.85);
+      box(g, 0.22, 0.03, 0.02, glow(i === 1 ? '#3dff9a' : '#39d7ff', 1.4), x, 1.28, 1.01, { shadow: false });
+    });
+    // the arm: base, shoulder, upper arm, forearm, gripper
+    const arm = new THREE.Group(); arm.position.set(0, 0.96, 0); g.add(arm);
+    box(arm, 0.3, 0.16, 0.3, '#f2f2f2', 0, 0, 0);
+    const shoulder = new THREE.Group(); shoulder.position.y = 0.16; arm.add(shoulder);
+    box(shoulder, 0.18, 0.5, 0.18, '#f2f2f2', 0, 0, 0);
+    const elbow = new THREE.Group(); elbow.position.y = 0.5; shoulder.add(elbow);
+    sphere(elbow, 0.11, '#3a3a3a', 0, 0, 0, 12);
+    box(elbow, 0.14, 0.45, 0.14, '#f2f2f2', 0, 0, 0);
+    box(elbow, 0.12, 0.08, 0.12, '#3a3a3a', 0, 0.45, 0);
+    const cup = box(elbow, 0.1, 0.13, 0.1, '#f7f2ea', 0, 0.53, 0);
+    // overhead sensor ring on two posts, and a LiDAR fan
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.03, 8, 48), glow('#39d7ff', 1.3));
+    ring.rotation.x = Math.PI / 2; ring.position.y = 2.85; g.add(ring);
+    box(g, 0.06, 2.85, 0.06, '#222831', -1.35, 0, -0.2);
+    box(g, 0.06, 2.85, 0.06, '#222831', 1.35, 0, -0.2);
+    const fan = new THREE.Mesh(new THREE.CircleGeometry(1.6, 24, 0, 0.5), new THREE.MeshBasicMaterial({ color: '#39d7ff', transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }));
+    fan.rotation.x = -Math.PI / 2; fan.position.y = 0.12; g.add(fan);
+    // two customers in tracking rings
+    const people = [[-0.85, 1.7, '#ff8a3d'], [0.9, 1.6, '#c08bff']].map(([x, z, c]) => {
+      const p = new THREE.Group(); p.position.set(x, 0, z); g.add(p);
+      box(p, 0.3, 0.75, 0.2, c, 0, 0.7, 0);
+      box(p, 0.24, 0.65, 0.18, '#2d3a4a', 0, 0.05, 0);
+      sphere(p, 0.15, '#e6b894', 0, 1.6, 0, 12);
+      const r = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.025, 6, 32), glow('#3dff9a', 1.2));
+      r.rotation.x = Math.PI / 2; r.position.y = 0.03; p.add(r);
+      return { p, r };
+    });
+    animators.push((t) => {
+      const k = Math.sin(t * 0.7);
+      arm.rotation.y = k * 1.6;
+      shoulder.rotation.z = 0.5 + Math.sin(t * 1.4) * 0.15;
+      elbow.rotation.z = -1.5 - Math.sin(t * 1.4 + 0.6) * 0.25;
+      cup.visible = Math.cos(t * 0.7) > -0.2;
+      fan.rotation.z = t * 2.2;
+      ring.material.emissiveIntensity = 1.1 + Math.sin(t * 3) * 0.3;
+      people.forEach(({ p, r }, i) => {
+        p.position.x = (i ? 0.9 : -0.85) + Math.sin(t * 0.5 + i * 2) * 0.25;
+        const near = Math.abs(p.position.x) < 0.75;
+        r.material.emissive.set(near ? '#ffb340' : '#3dff9a');
+        r.material.color.set(near ? '#ffb340' : '#3dff9a');
+      });
+    });
+  },
   'ella-barista'(g) {
     // a coffee counter: copper espresso machine side-on, robot barista behind, cup on a turntable
     box(g, 3.2, 0.9, 1.0, '#2a1d16', 0, 0, 0.4);

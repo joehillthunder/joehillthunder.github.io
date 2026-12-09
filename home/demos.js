@@ -206,6 +206,15 @@ export const WINGS = [
         chatter: ['One flat white, coming right up', 'Nine bars of pressure', 'The latte layers float in the glass', 'Ella just looked right at me'],
       },
       {
+        id: 'robot-cafe',
+        name: 'Robot Café 3D',
+        tagline: 'A robot arm makes coffee while sensory AI watches the room.',
+        desc: 'A six-axis arm makes eight café drinks while cameras, depth, LiDAR, a wrist force sensor and light curtains track every customer. Each person gets a floating data card (track ID, range, pose and gaze, order ETA), and the arm slows or stops when a hand comes close. Original "SENSE·BREW" café.',
+        url: 'displayxr-robot-cafe/',
+        source: 'https://github.com/joehillthunder/displayxr-robot-cafe',
+        chatter: ['TRK-004 is reaching over the counter', 'Arm slowed: hand in the safety zone', 'Vision QA passed: latte art 94%', 'LiDAR has three people at the bar'],
+      },
+      {
         id: 'physical-ai',
         name: 'Physical AI Lab',
         tagline: 'Prompt a pretrained robot policy and watch it work in 3D.',
