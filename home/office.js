@@ -143,6 +143,9 @@ QUADS.forEach((q, qi) => {
       rooms.push({
         demo, wing, back: q.back, x0, x1, z0: q.z0, z1: q.z1, cx, cz: (q.z0 + q.z1) / 2,
         first: k === 0, // only a wing's first plaque names the wing
+        // a wing that starts partway along a quadrant names itself on the plaque's own line, so the
+        // taller two-line plaque doesn't grow up over its neighbour's
+        wingInline: k === 0 && i > 1,
         // props sit in the strip furthest from the hall door, people walk in the rest
         propZ: q.back ? q.z0 + 2.4 : q.z1 - 2.4,
         walk: q.back ? [q.z0 + 5, q.z1 - 0.9] : [q.z0 + 0.9, q.z1 - 5],
@@ -1806,6 +1809,7 @@ const plaques = rooms.map((r) => {
   a.href = r.demo.url;
   a.style.setProperty('--accent', r.wing.accent);
   a.innerHTML = `${r.first ? `<small>${r.wing.name}</small>` : ''}<span>${r.demo.name}</span>`;
+  if (r.wingInline) a.classList.add('wing-inline');
   a.title = r.demo.desc;
   a.addEventListener('pointerenter', () => setHot(r));
   a.addEventListener('pointerleave', () => setHot(null));
