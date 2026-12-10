@@ -906,6 +906,45 @@ const BUILD = {
       });
     });
   },
+  fleet(g) {
+    // a tilted city table: roads glow under three cell masts with pulsing rings, vans circle a
+    // loop, one rises on a red risk column, and a private 5G dome sits over the depot
+    box(g, 3.0, 0.8, 2.0, '#1b2233', 0, 0, 0);
+    const table = new THREE.Group(); table.position.set(0, 0.86, 0); table.rotation.x = -0.12; g.add(table);
+    box(table, 2.9, 0.05, 1.9, '#0d1526', 0, 0, 0, { shadow: false });
+    [-0.6, 0, 0.6].forEach((z) => box(table, 2.7, 0.012, 0.07, glow('#2dd4bf', 0.6), 0, 0.05, z, { shadow: false }));
+    [-1.0, -0.3, 0.4, 1.1].forEach((x) => box(table, 0.07, 0.012, 1.7, glow('#a78bfa', 0.5), x, 0.05, 0, { shadow: false }));
+    const masts = [[-0.95, -0.55, '#e00800'], [0.55, 0.5, '#a78bfa'], [1.05, -0.5, '#2dd4bf']].map(([x, z, c]) => {
+      box(table, 0.04, 0.55, 0.04, '#9fb0cc', x, 0.05, z);
+      sphere(table, 0.06, c, x, 0.62, z, 10);
+      const r = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.012, 6, 28), glow(c, 1.4));
+      r.rotation.x = Math.PI / 2; r.position.set(x, 0.07, z); table.add(r);
+      return r;
+    });
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#f472b6', wireframe: true, transparent: true, opacity: 0.55 }));
+    dome.position.set(-0.3, 0.05, 0.55); table.add(dome);
+    box(table, 0.3, 0.12, 0.2, '#2a3b5c', -0.3, 0.05, 0.55);
+    const vans = [0, 1.6, 3.2, 4.7].map((ph, i) => {
+      const v = new THREE.Group(); table.add(v);
+      box(v, 0.16, 0.09, 0.09, i === 0 ? '#ffd0d6' : i % 2 ? '#c9f5ee' : '#e3dbff', 0, 0, 0);
+      return { v, ph };
+    });
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 10), glow('#f43f5e', 1.3));
+    table.add(col);
+    animators.push((t) => {
+      vans.forEach(({ v, ph }, i) => {
+        const a = t * 0.35 + ph;
+        v.position.set(Math.cos(a) * 1.05, 0.06, Math.sin(a) * 0.6);
+        v.rotation.y = -a - Math.PI / 2;
+        if (i === 0) {
+          const h = 0.25 + 0.2 * (0.5 + 0.5 * Math.sin(t * 0.8));
+          col.scale.y = h; col.position.set(v.position.x, 0.12 + h / 2, v.position.z);
+        }
+      });
+      masts.forEach((r, i) => { const k = (t * 0.7 + i * 0.33) % 1; r.scale.setScalar(1 + k * 2.2); r.material.opacity = 1; r.material.emissiveIntensity = 1.6 * (1 - k); });
+      dome.rotation.y = t * 0.3;
+    });
+  },
   'cafe-avatar'(g) {
     // a coffee-school kiosk: a tall 3D screen with Ella on it, beans orbiting out in front, and a
     // visitor juggling beans between two glowing palms

@@ -241,6 +241,15 @@ export const WINGS = [
         source: 'https://github.com/joehillthunder/displayxr-spaitial',
         chatter: ['One sentence, one world, nine minutes', 'Two minutes of phone video, one room', 'Export it as .spz for the web', 'Cut the ceiling off, look inside'],
       },
+      {
+        id: 'fleet',
+        name: 'Smart Fleet 3D',
+        tagline: 'Fleet AI spots engine faults early and the eSIM stays connected.',
+        desc: 'Unofficial etisalat-edition concept: a simulated 24-vehicle fleet on a 3D city table. AI reads OBD-II data and flags engine faults minutes before the trouble code sets, then a fleet agent books the depot and the part. Multi-profile eSIM learns coverage and switches before dead zones, alerts ride a priority network slice, and depots offload trip logs over private 5G. Includes a GITEX GLOBAL 2026 panel.',
+        url: 'displayxr-fleet/',
+        source: 'https://github.com/joehillthunder/displayxr-fleet',
+        chatter: ['VAN-07 flagged 9 minutes before the DTC', 'Switching to etisalat before the river dip', 'Alert data on the priority slice', 'Depot private 5G took the trip log'],
+      },
     ],
   },
   {
