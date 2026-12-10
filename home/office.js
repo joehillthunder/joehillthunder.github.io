@@ -903,6 +903,55 @@ const BUILD = {
       });
     });
   },
+  'cafe-avatar'(g) {
+    // a coffee-school kiosk: a tall 3D screen with Ella on it, beans orbiting out in front, and a
+    // visitor juggling beans between two glowing palms
+    box(g, 2.6, 0.95, 0.8, '#2a1d16', 0.3, 0, 0.55);
+    box(g, 2.7, 0.06, 0.9, '#e8dccb', 0.3, 0.95, 0.55);
+    box(g, 2.6, 0.05, 0.04, glow('#ff9a3d', 1.2), 0.3, 0.86, 0.97, { shadow: false });
+    // the screen: dark bezel, warm café glow, Ella's helmet and visor eyes on it
+    box(g, 1.5, 2.3, 0.12, '#141416', -0.6, 1.0, -0.2);
+    box(g, 1.36, 2.12, 0.02, glow('#5a2e18', 0.8), -0.6, 1.08, -0.13, { shadow: false });
+    box(g, 0.64, 0.1, 0.02, glow('#ff7ac0', 1.4), -0.85, 2.0, -0.11, { shadow: false });
+    sphere(g, 0.32, '#f2f0ec', -0.5, 1.55, -0.08, 20);
+    box(g, 0.42, 0.24, 0.06, '#0c0c12', -0.5, 1.53, 0.2, { shadow: false });
+    const eyeL = box(g, 0.08, 0.035, 0.02, glow('#ffc44d', 1.6), -0.59, 1.55, 0.24, { shadow: false });
+    const eyeR = box(g, 0.08, 0.035, 0.02, glow('#ffc44d', 1.6), -0.41, 1.55, 0.24, { shadow: false });
+    box(g, 0.5, 0.6, 0.06, '#f2f0ec', -0.5, 0.98, -0.1);
+    box(g, 0.4, 0.45, 0.02, '#8a4a26', -0.5, 0.95, -0.06, { shadow: false });
+    // coffee beans orbiting out of the screen
+    const beanMat = new THREE.MeshLambertMaterial({ color: '#5a3018', emissive: '#2a1206', emissiveIntensity: 0.6 });
+    const orbit = Array.from({ length: 7 }, () => { const b = sphere(g, 0.06, beanMat, 0, 0, 0, 10); b.scale.set(1, 0.7, 0.75); return b; });
+    // the visitor: two glowing palms juggling three beans
+    const palms = [-0.05, 0.85].map((x) => box(g, 0.24, 0.03, 0.2, glow('#ffb35a', 1.3), x, 1.25, 1.25, { shadow: false }));
+    const jug = [0, 1, 2].map(() => { const b = sphere(g, 0.06, beanMat, 0, 0, 0, 10); b.scale.set(1, 0.7, 0.75); return b; });
+    // aroma steam rising from a cup on the counter
+    box(g, 0.18, 0.22, 0.18, '#f7f2ea', 1.25, 1.09, 0.55);
+    const steam = [0, 1, 2].map(() => sphere(g, 0.07, new THREE.MeshLambertMaterial({ color: '#ffe2c0', transparent: true, opacity: 0.5 }), 1.25, 1.4, 0.55, 8));
+    animators.push((t) => {
+      const blink = Math.sin(t * 1.3) > 0.97 ? 0.15 : 1;
+      eyeL.scale.y = eyeR.scale.y = 0.035 * blink;
+      orbit.forEach((b, i) => {
+        const a = t * 0.7 + (i / orbit.length) * Math.PI * 2;
+        b.position.set(-0.6 + Math.cos(a) * 0.55, 1.15 + Math.sin(a * 2) * 0.12 + (i % 3) * 0.12, 0.3 + Math.sin(a) * 0.35);
+        b.rotation.set(t + i, t * 1.3, 0);
+      });
+      // a three-bean cascade between the palms
+      const x0 = palms[0].position.x, x1 = palms[1].position.x;
+      jug.forEach((b, i) => {
+        const k = (t * 0.6 + i / 3) % 2, leg = k < 1 ? k : k - 1, from = k < 1 ? x0 : x1, to = k < 1 ? x1 : x0;
+        b.position.set(from + (to - from) * leg, 1.3 + Math.sin(leg * Math.PI) * 0.75, 1.25);
+        b.rotation.set(t * 4 + i, t * 3, 0);
+      });
+      palms.forEach((p, i) => { p.position.y = 1.25 + Math.sin(t * 1.9 * Math.PI * 0.6 + i * Math.PI) * 0.04; });
+      steam.forEach((s, i) => {
+        const k = (t * 0.45 + i / 3) % 1;
+        s.position.set(1.25 + Math.sin(t + i) * 0.06, 1.25 + k * 0.7, 0.55);
+        s.scale.setScalar(0.6 + k);
+        s.material.opacity = 0.5 * (1 - k);
+      });
+    });
+  },
   'ella-barista'(g) {
     // a coffee counter: copper espresso machine side-on, robot barista behind, cup on a turntable
     box(g, 3.2, 0.9, 1.0, '#2a1d16', 0, 0, 0.4);
