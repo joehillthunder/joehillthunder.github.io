@@ -168,15 +168,6 @@ export const WINGS = [
         source: 'https://github.com/joehillthunder/displayxr-flight-lines',
         chatter: ['EK 1 over the Gulf at FL380', 'Flat map or globe? Press M', 'That A380 is to scale', 'Following LH 45 over Greenland'],
       },
-      {
-        id: 'cafe-avatar',
-        name: 'Ella · Coffee School 3D',
-        tagline: 'A life-size robot barista teaches coffee, then you juggle the beans.',
-        desc: 'Ella stands life-size behind the glass and teaches coffee from seed to sip: a cherry splits to show its beans, a bean roasts from green to French, an espresso pours with crema, milk spins into microfoam and aroma steam drifts out toward you. Play with an Ultraleap hand tracker or an Xbox controller, and juggle coffee beans in front of the screen.',
-        url: 'displayxr-cafe-avatar/',
-        source: 'https://github.com/joehillthunder/displayxr-cafe-avatar',
-        chatter: ['First crack at 196 °C!', 'Twenty juggles in a row', 'The microfoam looks like wet paint', 'I can smell the caramel notes'],
-      },
     ],
   },
   {
@@ -213,6 +204,15 @@ export const WINGS = [
         url: 'displayxr-ella-barista/',
         source: 'https://github.com/joehillthunder/displayxr-ella-barista',
         chatter: ['One flat white, coming right up', 'Nine bars of pressure', 'The latte layers float in the glass', 'Ella just looked right at me'],
+      },
+      {
+        id: 'cafe-avatar',
+        name: 'Ella · Coffee School 3D',
+        tagline: 'A life-size robot barista teaches coffee, then you juggle the beans.',
+        desc: 'Ella stands life-size behind the glass and teaches coffee from seed to sip: a cherry splits to show its beans, a bean roasts from green to French, an espresso pours with crema, milk spins into microfoam and aroma steam drifts out toward you. Play with an Ultraleap hand tracker or an Xbox controller, and juggle coffee beans in front of the screen.',
+        url: 'displayxr-cafe-avatar/',
+        source: 'https://github.com/joehillthunder/displayxr-cafe-avatar',
+        chatter: ['First crack at 196 °C!', 'Twenty juggles in a row', 'The microfoam looks like wet paint', 'I can smell the caramel notes'],
       },
       {
         id: 'robot-cafe',
