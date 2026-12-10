@@ -247,7 +247,7 @@ export const WINGS = [
     id: 'media',
     name: 'Future Media',
     blurb: 'New kinds of photos, video, calls and music made for a 3D screen.',
-    quad: 2,
+    quad: 1,
     floor: ['#5e4130', '#553a2b'],
     accent: '#ffa45c',
     demos: [
